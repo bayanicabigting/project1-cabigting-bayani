@@ -10,6 +10,7 @@ const headerSection = document.getElementById("header-section");
 const dekuTree = document.getElementById("deku-tree");
 const headerText = document.getElementById("header");
 const descText = document.getElementById("desc");
+const originalText = descText.innerText;
 
 const previousSearch = localStorage.getItem("lastSearch");
 
@@ -62,27 +63,29 @@ form.addEventListener("submit", async (e) => {
         const data = await response.json();
 
         if (!response.ok || data.data.length === 0) {
-            infoSection.innerHTML = `<h1>I am not familiar with that character.</h1>
-                <h2>(Character not found)</h2>`;
+            descText.textContent = `I am not familiar with that character.
+                (Character not found)`;
             return;
-        }
+        } 
 
         data.data.forEach(function(character) {
 
-        const { name, gender, race, description } = character;
+            descText.textContent = "My wisdom is vast and my roots run deep. Ask about any Legend of Zelda character below and I shall give you the information you seek.";
 
-        infoSection.innerHTML += `
-            <div id="found-info">
-                <h2 class="chara-name">${name}</h2>
-                <p class="chara-gender">Gender:</p> <p class="text">${gender}</p>
-                <p class="chara-race">Race:</p> <p class="text">${race}</p>
-                <p class="chara-desc">Description:</p> <p class="text">${description}</p>
-            </div>`;
+            const { name, gender, race, description } = character;
+
+            infoSection.innerHTML += `
+                <div id="found-info">
+                    <h2 class="chara-name">${name}</h2>
+                    <p class="chara-gender">Gender:</p> <p class="text">${gender}</p>
+                    <p class="chara-race">Race:</p> <p class="text">${race}</p>
+                    <p class="chara-desc">Description:</p> <p class="text">${description}</p>
+                </div>`;
 
         });
     } catch (error) {
-        infoSection.innerHTML = `<h1>I am not familiar with that character.</h1>
-        <h2>(Character not found)</h2>`
+        descText.textContent = `I am not familiar with that character.
+            (Character not found)`;
     }
 });
 
